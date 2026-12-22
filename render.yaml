@@ -56,7 +56,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        sync: false
+        value: https://ai-agent-hunter-api.onrender.com
     routes:
       - type: rewrite
         source: /*
