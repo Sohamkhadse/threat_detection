@@ -39,6 +39,8 @@ export default function SettingsPage() {
     SMTP_PASSWORD: '',
     SMTP_FROM: '',
     ALERT_EMAIL_TO: '',
+    RESEND_API_KEY: '',
+    BREVO_API_KEY: '',
   })
 
   const load = async (verify = false) => {
@@ -131,6 +133,9 @@ export default function SettingsPage() {
         SERPER_API_KEY: '',
         SHODAN_API_KEY: '',
         ZAP_API_KEY: '',
+        SMTP_PASSWORD: '',
+        RESEND_API_KEY: '',
+        BREVO_API_KEY: '',
       }))
     } catch (err) {
       setError(err.message)
@@ -241,6 +246,8 @@ export default function SettingsPage() {
             ['SMTP_PASSWORD', 'SMTP Password / App Password'],
             ['SMTP_FROM', 'SMTP From Email (optional)'],
             ['ALERT_EMAIL_TO', 'Admin Alert Recipient Email'],
+            ['RESEND_API_KEY', 'Resend API Key (HTTPS Email — works on Render Free Tier!)'],
+            ['BREVO_API_KEY', 'Brevo API Key (HTTPS Email — works on Render Free Tier!)'],
           ].map(([key, label]) => (
             <div key={key}>
               <label className="block text-slate-300 mb-1">{label}</label>

@@ -74,6 +74,8 @@ class Settings(BaseSettings):
     SMTP_FROM: str = ""
     SMTP_USE_TLS: bool = True
     ALERT_EMAIL_TO: str = ""
+    RESEND_API_KEY: str = ""
+    BREVO_API_KEY: str = ""
 
     # --- 24/7 Defensive AI Threat Watchdog ---
     WATCHDOG_ENABLED: bool = True

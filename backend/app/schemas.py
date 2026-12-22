@@ -127,6 +127,8 @@ class IntegrationConfigUpdate(BaseModel):
     SMTP_FROM: Optional[str] = None
     SMTP_USE_TLS: Optional[str] = None
     ALERT_EMAIL_TO: Optional[str] = None
+    RESEND_API_KEY: Optional[str] = None
+    BREVO_API_KEY: Optional[str] = None
     WATCHDOG_ENABLED: Optional[str] = None
     WATCHDOG_INTERVAL_MINUTES: Optional[str] = None
     WATCHDOG_MIN_EMAIL_SEVERITY: Optional[str] = None
