@@ -1,4 +1,16 @@
 const TOKEN_KEY = 'aah_token'
+const RAW_API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+const API_BASE = RAW_API_URL || (
+  typeof window !== 'undefined' && window.location.hostname === 'ai-agent-hunter-web.onrender.com'
+    ? 'https://ai-agent-hunter-api.onrender.com'
+    : ''
+)
+
+export function apiUrl(path) {
+  if (!path) return API_BASE
+  if (/^https?:\/\//i.test(path)) return path
+  return `${API_BASE}${path.startsWith('/') ? '' : '/'}${path}`
+}
 
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY) || ''
@@ -23,7 +35,7 @@ export async function apiRequest(path, options = {}) {
     headers.set('Content-Type', 'application/json')
   }
 
-  const resp = await fetch(path, {
+  const resp = await fetch(apiUrl(path), {
     ...options,
     headers,
     body: options.body && !isFormData && typeof options.body !== 'string'
@@ -51,7 +63,7 @@ export async function apiRequest(path, options = {}) {
 
 export async function downloadWithAuth(path, filename) {
   const token = getToken()
-  const resp = await fetch(path, {
+  const resp = await fetch(apiUrl(path), {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   })
   if (!resp.ok) {
@@ -70,8 +82,15 @@ export async function downloadWithAuth(path, filename) {
 }
 
 export function createLiveSocket(onMessage, onStatusChange) {
-  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-  const url = `${protocol}//${window.location.host}/ws/live`
+  let url
+  if (API_BASE) {
+    const parsed = new URL(API_BASE)
+    const wsProto = parsed.protocol === 'https:' ? 'wss:' : 'ws:'
+    url = `${wsProto}//${parsed.host}/ws/live`
+  } else {
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+    url = `${protocol}//${window.location.host}/ws/live`
+  }
   let ws = null
   let closed = false
   let reconnectTimer = null
