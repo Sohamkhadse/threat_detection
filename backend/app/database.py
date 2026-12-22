@@ -44,8 +44,12 @@ def parse_object_id(value: str) -> Optional[ObjectId]:
 
 async def connect_db() -> AsyncIOMotorDatabase:
     global _client, _db
+    import certifi
     settings = get_settings()
-    _client = AsyncIOMotorClient(settings.MONGODB_URI, serverSelectionTimeoutMS=5000)
+    kwargs = {"serverSelectionTimeoutMS": 15000}
+    if settings.MONGODB_URI.startswith("mongodb+srv://") or "tls=true" in settings.MONGODB_URI.lower() or "ssl=true" in settings.MONGODB_URI.lower():
+        kwargs["tlsCAFile"] = certifi.where()
+    _client = AsyncIOMotorClient(settings.MONGODB_URI, **kwargs)
     _db = _client[settings.MONGODB_DB_NAME]
     # Verify connectivity
     await _client.admin.command("ping")
