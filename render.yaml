@@ -24,9 +24,9 @@ services:
       - key: LLM_MODEL
         value: gemini-2.5-flash
       - key: GEMINI_API_KEY
-        sync: false
+        value: ""
       - key: GITHUB_TOKEN
-        sync: false
+        value: ""
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD
